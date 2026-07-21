@@ -196,14 +196,15 @@ for (i in seq_len(nrow(scenarios))) {
   }
 }
 
-write_overview_figure <- function(data, methods, stat_key, filename) {
+write_overview_figure <- function(data, methods, stat_key, filename, ylim = NULL) {
   stat <- stat_specs[[stat_key]]
+  if (is.null(ylim)) ylim <- stat$ylim
   pdf_file <- file.path(figures_dir, filename)
   pdf(pdf_file, width = 5.2, height = 4.1)
   oldpar <- par(mar = c(4.3, 3.0, 0.4, 0.8))
   tryCatch({
     plot_family_panel(data, "CR", stat$column, stat$label,
-                      add_nominal = stat$nominal, ylim = stat$ylim,
+                      add_nominal = stat$nominal, ylim = ylim,
                       methods = methods)
   }, finally = {
     par(oldpar)
@@ -221,8 +222,10 @@ if (4L %in% model_filter) {
     write_overview_figure(overview_data, c("CRP", "CRLOP"), "Coverage",
                           "fig-overview-dgp4-cr-long-coverage-unbiased.pdf")
     write_overview_figure(overview_data, c("CR0", "CR1", "CR2", "CR3"), "Length",
-                          "fig-overview-dgp4-cr-long-length-crk.pdf")
+                          "fig-overview-dgp4-cr-long-length-crk.pdf",
+                          ylim = c(0.2, 1.0))
     write_overview_figure(overview_data, c("CRP", "CRLOP"), "Length",
-                          "fig-overview-dgp4-cr-long-length-unbiased.pdf")
+                          "fig-overview-dgp4-cr-long-length-unbiased.pdf",
+                          ylim = c(0.2, 1.0))
   }
 }
